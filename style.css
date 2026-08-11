@@ -1,0 +1,424 @@
+/* ==========================================================================
+   RESET & VARIABEL FUTURISTIK (DARK THEME DEFAULT)
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --bg-color: #0b0f19;   /* Biru gelap pekat modern */
+    --text-color: #e2e8f0;       /* Putih keabuan lembut agar tidak perih di mata */
+    --text-muted: #94a3b8;       /* Warna teks sekunder */
+    --primary-color: #6366f1;    /* Ikonik Indigo/Violet */
+    --primary-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+    --secondary-color: #1e293b;  /* Biru abu-abu untuk kontras */
+    --card-bg: rgba(30, 41, 59, 0.7); /* Efek semi-transparan */
+    --card-border: rgba(255, 255, 255, 0.05);
+    --shadow: rgba(0, 0, 0, 0.3);
+    --header-bg: rgba(11, 15, 25, 0.8);
+    --header-bg-scrolled: rgba(7, 10, 18, 0.95);
+    --header-shadow: rgba(0, 0, 0, 0.3);
+    --footer-bg: #070a12;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+/* ==========================================================================
+   HEADER & NAVBAR MODAL (FLEXBOX)
+   ========================================================================== */
+header {
+    background-color:var(--header-bg);
+    backdrop-filter: blur(12px); /* Efek kaca buram kekinian */
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--card-border);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    transition: all 0.3s ease;
+}
+header.scrolled {
+    padding: 15px 8%;
+    box-shadow: 0 10px 30px var(--header-shadow);
+    background-color: var(--header-bg-scrolled);
+}
+
+header .logo {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent; /* Efek teks gradasi */
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    align-items: center;
+}
+
+nav ul li {
+    margin-left: 30px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-weight: 500;
+    font-size: 15px;
+    transition: all 0.3s ease;
+    position: relative;
+    padding: 5px 0;
+}
+
+/* Efek garis bawah berjalan saat menu disorot */
+nav ul li a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--primary-gradient);
+    transition: width 0.3s ease;
+}
+
+nav ul li a:hover {
+    color: var(--text-color);
+}
+
+nav ul li a:hover::after {
+    width: 100%;
+}
+
+/* ==========================================================================
+   HERO SECTION (HOME)
+   ========================================================================== */
+section {
+    padding: 120px 8% 80px 8%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+#home {
+    position: relative;
+    align-items: center;
+    text-align: center;
+    background-image: url('mahbub.jpeg.jpeg'); 
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+#home::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(11, 15, 25, 0.75); 
+    z-index: 1;
+}
+
+#home h1, #home p, #home .btn {
+    position: relative;
+    z-index: 2;
+}
+
+#home h1 {
+    font-size: 56px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 15px;
+    line-height: 1.2;
+}
+
+#home h1 .highlight {
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+#home p {
+    font-size: 18px;
+    color: #ffffff; 
+    max-width: 600px;
+    margin-bottom: 30px;
+    font-weight: 500; 
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6); 
+}
+
+/* Tombol Desain Modern Cembung */
+.btn {
+    display: inline-block;
+    padding: 12px 32px;
+    background: var(--primary-gradient);
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 15px;
+    box-shadow: 0 4px 14px rgba(99, 102, 241, 0.4);
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(99, 102, 241, 0.6);
+}
+
+/* ==========================================================================
+   ABOUT SECTION
+   ========================================================================== */
+
+section h2 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 30px;
+    position: relative;
+    display: inline-block;
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+
+#about p {
+    color: var(--text-muted);
+    font-size: 16px;
+    max-width: 800px;
+    margin-bottom: 25px;
+}
+
+#about h3 {
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+#about ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+#about ul li {
+    background-color: var(--secondary-color);
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 500;
+    border: 1px solid var(--card-border);
+}
+
+/* ==========================================================================
+   PROJECTS SECTION (CSS GRID + GLASSMORPHISM)
+   ========================================================================== */
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.project-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    backdrop-filter: blur(6px);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(99, 102, 241, 0.4);
+    box-shadow: 0 15px 30px rgba(99, 102, 241, 0.1);
+}
+
+.project-card h3 {
+    font-size: 20px;
+    margin-bottom: 12px;
+    color: var(--text-color);
+}
+
+.project-card p {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.project-card a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    transition: opacity 0.3s;
+}
+
+.project-card a:hover {
+    opacity: 0.8;
+}
+
+/* ==========================================================================
+   CONTACT & FOOTER
+   ========================================================================== */
+#contact {
+    align-items: center;
+    text-align: center;
+    min-height: 70vh;
+}
+
+#contact p {
+    color: var(--text-muted);
+    margin-bottom: 20px;
+}
+
+footer {
+    border-top: 1px solid var(--card-border);
+    background-color: var(--footer-bg);
+    text-align: center;
+    padding: 30px;
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN (MEDIA QUERIES)
+   ========================================================================== */
+@media (max-width: 768px) {
+    header {
+        padding: 15px 5%;
+    }
+    nav ul li {
+        margin-left: 15px;
+    }
+    #home h1 {
+        font-size: 38px;
+    }
+    #home p {
+        font-size: 16px;
+    }
+    section {
+        padding: 100px 5% 60px 5%;
+    }
+}
+    
+
+
+/* ==========================================================================
+   PERBAIKAN: ANIMASI KURSOR DI TARUH LUAR MEDIA QUERY AGAR AKTIF DI PC & HP
+   ========================================================================== */
+.contact-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.cursor {
+    font-weight: bold;
+    color: var(--primary-color);
+    animation: blink 0.7s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* --- Pengaturan Tombol Kedua Secara Umum (Default Mode Gelap) --- */
+.btn-secondary {
+    background: transparent !important;
+    color: #ffffff !important; 
+    border: 2px solid #6366f1 !important; 
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+    background: var(--primary-gradient) !important; 
+    color: #ffffff !important; 
+    box-shadow: 0 6px 20px rgba(99, 104, 241, 0.4) !important;
+}
+
+/* --- Pengaturan Khusus Tombol Kedua saat Mode Terang Aktif --- */
+body.light-mode .btn-secondary {
+    color: #4f46e5 !important; 
+    text-shadow: none !important; 
+}
+
+body.light-mode .btn-secondary:hover {
+    color: #ffffff !important; 
+}
+
+/* --- Pengaturan Khusus Tombol Unduh CV di Atas Background Foto --- */
+#home .btn-secondary {
+    background: rgba(11, 15, 25, 0.65) !important; 
+    color: #ffffff !important; 
+    border: 2px solid #6366f1 !important; 
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8) !important; 
+    backdrop-filter: blur(4px); 
+}
+
+#home .btn-secondary:hover {
+    background: var(--primary-gradient) !important; 
+    color: #ffffff !important;
+    box-shadow: 0 6px 20px rgba(99, 104, 241, 0.6) !important;
+}
+
+/* ==========================================================================
+   LIGHT MODE VARIABEL
+   ========================================================================== */
+body.light-mode {
+    --bg-color: #f8fafc;
+    --text-color: #0f172a;
+    --text-muted: #475569;
+    --secondary-color: #e2e8f0;
+    --card-bg: #ffffff;
+    --card-border: #cbd5e1;
+    --header-bg: rgba(248, 250, 252, 0.8);
+    --header-bg-scrolled: rgba(255, 255, 255, 0.95);
+    --header-shadow: rgba(15, 23, 42, 0.1);
+    --footer-bg: #eef2f7;
+    --shadow: rgba(15, 23, 42, 0.08);
+}
+
+body.light-mode .project-card {
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+}
+
+body.light-mode #home::before {
+    opacity: 0.6;
+}
+
+.theme-btn {
+    background: transparent;
+    border: 1px solid var(--primary-color);
+    color: var(--text-color);
+    font-size: 18px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    margin-left: 15px;
+    transition: all 0.3s ease;
+}
